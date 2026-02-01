@@ -11,7 +11,7 @@ router.post("/logout", logoutController);
 
 router.post("/send-verify-otp",userAuthMiddleware ,sentVerifyOtpController);
 router.post("/verify-account", userAuthMiddleware ,verifyEmailController);
-router.post("/is-auth", userAuthMiddleware ,isAuthenticatedController);
+router.get("/is-auth", userAuthMiddleware ,isAuthenticatedController);
 
 router.post("/send-reset-otp", sendResetOtpController);
 router.post("/reset-password", resetPasswordController);

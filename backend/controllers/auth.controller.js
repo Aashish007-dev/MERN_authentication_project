@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import userModel from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import transporter from "../config/nodemailer.js";
+import { EMAIL_VERIFY_TEMPLATE, PASSWORD_RESET_TEMPLATE } from "../config/emailTemplates.js";
 
 
 export const registerController = async (req, res) => {
@@ -99,7 +100,7 @@ export const logoutController = async (req, res) => {
 
 // Send's verification OTP to user's email
 export const sentVerifyOtpController = async (req, res) => {
-    const {userId} = req.body;
+    const userId = req.userId;
 
     try {
         const user = await userModel.findById(userId);
@@ -118,7 +119,8 @@ export const sentVerifyOtpController = async (req, res) => {
         from: process.env.SENDER_EMAIL,
         to: user.email,
         subject: "Verify your email",
-        text: `Your verification OTP is ${otp}. Verify your account using this OTP`
+        // text: `Your verification OTP is ${otp}. Verify your account using this OTP`,
+        html: EMAIL_VERIFY_TEMPLATE.replace("{{email}}", user.email).replace("{{otp}}", otp),
       }
 
       await transporter.sendMail(mailOption);
@@ -131,7 +133,8 @@ export const sentVerifyOtpController = async (req, res) => {
 
 // Verify email using OTP
 export const verifyEmailController = async (req, res) => {
-    const {userId, otp} = req.body;
+    const userId = req.userId;
+    const {otp} = req.body;
 
     if(!userId || !otp){
         return res.status(400).json({success: false, message: "User ID and OTP are required"});
@@ -206,7 +209,9 @@ export const sendResetOtpController = async (req, res) => {
             from: process.env.SENDER_EMAIL,
             to: user.email,
             subject: "Password Reset OTP",
-            text: `Your reset password OTP is ${otp}. Reset your password using this OTP`
+            // text: `Your reset password OTP is ${otp}. Reset your password using this OTP`,
+            html: PASSWORD_RESET_TEMPLATE.replace("{{email}}", user.email).replace("{{otp}}", otp),
+
         }
 
         await transporter.sendMail(mailOption);
