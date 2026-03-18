@@ -11,7 +11,7 @@ export const registerController = async (req, res) => {
      if(!name || !email || !password) {
             return res.status(400).json({success: false, message: "Please fill all fields"});
     }
-
+    
     try {
         const existingUser = await userModel.findOne({email});
         if(existingUser){
@@ -32,7 +32,6 @@ export const registerController = async (req, res) => {
             secure: process.env.NODE_ENV === "production",
             sameSite : process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
-
         });
         
         // Sending Welcome Email

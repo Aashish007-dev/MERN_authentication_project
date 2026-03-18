@@ -8,7 +8,7 @@ import userRoutes from "./routes/user.routes.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
-connectDB();
+await connectDB();
 
 const allowOrigin = process.env.FRONTEND_URL;
 
